@@ -1,10 +1,8 @@
 name: CI
 
 on:
-  push:
-    branches: [feat/ios-app, main]
-  pull_request:
-    branches: [feat/ios-app, main]
+  # Manual trigger only: Actions limit reached, so no automatic runs.
+  workflow_dispatch:
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}

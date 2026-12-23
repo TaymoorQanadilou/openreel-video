@@ -5,31 +5,8 @@ name: Desktop Readiness
 # 8223bdd3, so they failed on every run.
 
 on:
-  pull_request:
-    paths:
-      - 'apps/desktop/**'
-      # The renderer half of the desktop features lives here: native export/smart render, the
-      # export engine and its planner, desktop ingest/proxies and the Electron bridge types.
-      - 'packages/core/src/export/**'
-      - 'apps/web/src/services/native-*.ts'
-      - 'apps/web/src/services/proxy-ingest*.ts'
-      - 'apps/web/src/types/global.d.ts'
-      - '.github/workflows/desktop-readiness.yml'
-  push:
-    branches: [feat/ios-app, main]
-    paths:
-      - 'apps/desktop/**'
-      # The renderer half of the desktop features lives here: native export/smart render, the
-      # export engine and its planner, desktop ingest/proxies and the Electron bridge types.
-      - 'packages/core/src/export/**'
-      - 'apps/web/src/services/native-*.ts'
-      - 'apps/web/src/services/proxy-ingest*.ts'
-      - 'apps/web/src/types/global.d.ts'
-      - '.github/workflows/desktop-readiness.yml'
+  # Manual trigger only: Actions limit reached, so no automatic runs.
   workflow_dispatch:
-  schedule:
-    # Weekly, on macos-15 and macos-latest: catches runner image / ffmpeg / Electron drift without a code change.
-    - cron: '41 4 * * 2'
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
