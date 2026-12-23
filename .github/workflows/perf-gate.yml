@@ -6,8 +6,7 @@ name: Perf Gate
 # See apps/desktop/PERF.md ("Perf gate") for how budgets are set and how to run this locally.
 
 on:
-  schedule:
-    - cron: '17 5 * * 1'
+  # Manual trigger only: Actions limit reached, so no automatic runs.
   workflow_dispatch:
     inputs:
       runs:
